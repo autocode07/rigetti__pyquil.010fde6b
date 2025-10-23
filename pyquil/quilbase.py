@@ -980,7 +980,7 @@ class Jump(AbstractInstruction):
         return "JUMP %s" % self.target
 
 
-class Pragma(AbstractInstruction):
+class Pragma():
     """
     A PRAGMA instruction.
 
