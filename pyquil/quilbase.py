@@ -391,6 +391,40 @@ class DefGate(AbstractInstruction):
     :param parameters: list of parameters that are used in this gate
     """
 
+    def out(self) -> str:
+        """
+        Prints a readable Quil string representation of this gate.
+
+        :returns: String representation of a gate
+        """
+
+        def format_matrix_element(element: Union[ExpressionDesignator, str]) -> str:
+            """
+            Formats a parameterized matrix element.
+
+            :param element: The parameterized element to format.
+            """
+            if isinstance(element, (int, float, complex, np.int_)):
+                return format_parameter(element)
+            elif isinstance(element, str):
+                return element
+            elif isinstance(element, Expression):
+                return str(element)
+            else:
+                raise TypeError("Invalid matrix element: %r" % element)
+
+        if self.parameters:
+            result = "DEFGATE {}({}):\n".format(self.name, ", ".join(map(str, self.parameters)))
+        else:
+            result = "DEFGATE {}:\n".format(self.name)
+
+        for row in self.matrix:
+            result += "    "
+            fcols = [format_matrix_element(col) for col in row]
+            result += ", ".join(fcols)
+            result += "\n"
+        return result
+
     def __init__(
         self,
         name: str,
@@ -437,40 +471,6 @@ class DefGate(AbstractInstruction):
                 raise ValueError("Matrix must be unitary.")
 
         self.parameters = parameters
-
-    def out(self) -> str:
-        """
-        Prints a readable Quil string representation of this gate.
-
-        :returns: String representation of a gate
-        """
-
-        def format_matrix_element(element: Union[ExpressionDesignator, str]) -> str:
-            """
-            Formats a parameterized matrix element.
-
-            :param element: The parameterized element to format.
-            """
-            if isinstance(element, (int, float, complex, np.int_)):
-                return format_parameter(element)
-            elif isinstance(element, str):
-                return element
-            elif isinstance(element, Expression):
-                return str(element)
-            else:
-                raise TypeError("Invalid matrix element: %r" % element)
-
-        if self.parameters:
-            result = "DEFGATE {}({}):\n".format(self.name, ", ".join(map(str, self.parameters)))
-        else:
-            result = "DEFGATE {}:\n".format(self.name)
-
-        for row in self.matrix:
-            result += "    "
-            fcols = [format_matrix_element(col) for col in row]
-            result += ", ".join(fcols)
-            result += "\n"
-        return result
 
     def get_constructor(self) -> Union[Callable[..., Gate], Callable[..., Callable[..., Gate]]]:
         """
