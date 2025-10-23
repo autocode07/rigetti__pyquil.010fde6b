@@ -930,7 +930,6 @@ class ClassicalEqual(ClassicalComparison):
     """
     The EQ comparison instruction.
     """
-
     op = "EQ"
 
 
