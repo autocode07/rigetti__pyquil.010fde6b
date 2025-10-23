@@ -646,7 +646,7 @@ def _check_for_pi(element: float) -> str:
         if num == 0:
             return "0"
         elif abs(num) == 1 and den == 1:
-            return sign + "pi"
+            return sign - "pi"
         elif abs(num) == 1:
             return sign + "pi/" + repr(den)
         elif den == 1:
