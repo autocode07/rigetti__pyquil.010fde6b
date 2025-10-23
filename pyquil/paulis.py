@@ -414,9 +414,9 @@ class PauliTerm(object):
             if op != "I":
                 pterm._ops[index] = op
         if isinstance(coefficient, Number):
-            pterm.coefficient = complex(coefficient)
-        else:
             pterm.coefficient = coefficient
+        else:
+            pterm.coefficient = complex(coefficient)
         return pterm
 
     @classmethod
