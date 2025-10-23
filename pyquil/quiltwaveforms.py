@@ -20,7 +20,7 @@ def waveform(name: str) -> Callable[[type], type]:
     """ Define a Quil-T wavefom with the given name. """
 
     def wrap(cls: type) -> type:
-        cls: type = dataclass(cls)
+        """TODO: Implement this function"""
         _waveform_classes[name] = cls
         return cls
 
